@@ -4,933 +4,646 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Angel David Ortiz Flores · Data Scientist</title>
+<meta name="description" content="Data scientist focused on classification, imbalanced data and end-to-end machine learning pipelines in Python.">
+<meta property="og:title" content="Angel David Ortiz Flores · Data Scientist">
+<meta property="og:description" content="Machine learning projects: churn prediction, an end-to-end Titanic pipeline with a Streamlit app, and a healthcare fraud detection study.">
+<meta property="og:url" content="https://adof96.github.io/">
+<meta name="theme-color" content="#121316">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121316'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%235ec4b6' text-anchor='middle'%3EAO%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a0f;
-    --bg2: #11111a;
-    --bg3: #181825;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --text: #e8e6f0;
-    --muted: #7c7a8e;
-    --accent: #7c6af7;
-    --accent2: #a78bfa;
-    --accent3: #34d399;
-    --accent4: #f59e0b;
-    --card-bg: rgba(255,255,255,0.03);
+    --bg: #121316;
+    --surface: #18191d;
+    --surface-2: #1f2025;
+    --border: #2a2c32;
+    --border-strong: #3a3c44;
+    --text: #ececee;
+    --muted: #a3a5ad;
+    --faint: #73757e;
+    --accent: #5ec4b6;
+    --accent-soft: rgba(94, 196, 182, 0.12);
+    --radius: 12px;
+    --max: 1040px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Lora', Georgia, serif;
-    line-height: 1.7;
-    overflow-x: hidden;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* ── NOISE TEXTURE ─────────────────────────────── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.5;
+  a { color: inherit; }
+
+  code {
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 0.86em;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 4px;
   }
 
-  /* ── GRID LINES ────────────────────────────────── */
-  .grid-bg {
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(124,106,247,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(124,106,247,0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    pointer-events: none;
-    z-index: 0;
+  a:focus-visible, .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
-  /* ── GLOW ──────────────────────────────────────── */
-  .glow-orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .glow-orb.one {
-    width: 500px; height: 500px;
-    background: rgba(124,106,247,0.08);
-    top: -100px; left: -100px;
-  }
-  .glow-orb.two {
-    width: 400px; height: 400px;
-    background: rgba(52,211,153,0.05);
-    bottom: 200px; right: -50px;
-  }
-
-  /* ── MAIN LAYOUT ───────────────────────────────── */
-  main {
-    position: relative;
-    z-index: 2;
-    max-width: 900px;
+  .container {
+    max-width: var(--max);
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 24px;
   }
 
-  /* ── NAV ───────────────────────────────────────── */
-  nav {
+  /* ── Nav ─────────────────────────────────────────── */
+  .nav {
     position: sticky;
     top: 0;
-    z-index: 100;
-    background: rgba(10,10,15,0.85);
-    backdrop-filter: blur(20px);
+    z-index: 10;
+    background: rgba(18, 19, 22, 0.88);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
   }
 
-  .nav-inner {
-    max-width: 900px;
-    margin: 0 auto;
+  .nav .container {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 56px;
+    height: 60px;
   }
 
-  .nav-logo {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    color: var(--accent);
-    letter-spacing: 0.05em;
+  .nav-name {
+    font-weight: 600;
+    font-size: 15px;
     text-decoration: none;
+    letter-spacing: -0.01em;
   }
 
   .nav-links {
     display: flex;
-    gap: 2rem;
+    gap: 28px;
     list-style: none;
   }
 
   .nav-links a {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--muted);
     text-decoration: none;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    transition: color 0.2s;
+    transition: color 0.15s;
   }
 
   .nav-links a:hover { color: var(--text); }
 
-  /* ── HERO ──────────────────────────────────────── */
-  .hero {
-    padding: 120px 0 80px;
-    border-bottom: 1px solid var(--border);
-  }
+  /* ── Hero ────────────────────────────────────────── */
+  .hero { padding: 96px 0 80px; }
 
-  .hero-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
+  .eyebrow {
+    font-size: 14px;
+    font-weight: 500;
     color: var(--accent);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .hero-label::before {
-    content: '';
-    display: inline-block;
-    width: 20px;
-    height: 1px;
-    background: var(--accent);
+    margin-bottom: 20px;
   }
 
   h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2.8rem, 6vw, 5rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin-bottom: 1.5rem;
-    color: var(--text);
-  }
-
-  h1 em {
-    font-style: normal;
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent3) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-sub {
-    font-size: 1.05rem;
-    color: var(--muted);
-    max-width: 520px;
-    margin-bottom: 2.5rem;
-    font-family: 'Lora', serif;
-    font-style: italic;
-  }
-
-  .hero-ctas {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 12px 24px;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: opacity 0.2s, transform 0.15s;
-  }
-
-  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
-
-  .btn-secondary {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 12px 24px;
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--border2);
-    border-radius: 4px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  .btn-secondary:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
-
-  /* ── STATS STRIP ───────────────────────────────── */
-  .stats-strip {
-    display: flex;
-    gap: 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .stat-item {
-    flex: 1;
-    padding: 2rem 0;
-    border-right: 1px solid var(--border);
-    text-align: center;
-  }
-
-  .stat-item:last-child { border-right: none; }
-
-  .stat-number {
-    font-family: 'Syne', sans-serif;
-    font-size: 2rem;
+    font-size: clamp(2.4rem, 5.5vw, 3.75rem);
     font-weight: 700;
-    color: var(--text);
-    display: block;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
   }
 
-  .stat-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
+  .hero-lead {
+    font-size: 1.15rem;
     color: var(--muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-top: 4px;
-    display: block;
+    max-width: 640px;
+    margin-bottom: 36px;
   }
 
-  /* ── SECTION ───────────────────────────────────── */
-  section {
-    padding: 80px 0;
-    border-bottom: 1px solid var(--border);
-  }
+  .hero-lead strong { color: var(--text); font-weight: 500; }
 
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 3rem;
-  }
-
-  .section-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-  }
-
-  h2 {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.6rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-
-  /* ── ABOUT ─────────────────────────────────────── */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: start;
-  }
-
-  .about-text p {
-    color: var(--muted);
-    margin-bottom: 1rem;
-    font-size: 0.95rem;
-  }
-
-  .about-text p strong {
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  .skills-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-
-  .skill-category {
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-  }
-
-  .skill-category:nth-child(even) { border-right: none; }
-  .skill-category:nth-last-child(-n+2) { border-bottom: none; }
-
-  .skill-cat-title {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-
-  .skill-tags {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.6;
-    font-family: 'DM Mono', monospace;
-  }
-
-  /* ── PROJECTS ──────────────────────────────────── */
-  .projects-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .project-card {
-    display: grid;
-    grid-template-columns: 80px 1fr auto;
-    gap: 2rem;
-    align-items: start;
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--border);
-    text-decoration: none;
-    color: inherit;
-    transition: background 0.15s;
-    cursor: pointer;
-    position: relative;
-  }
-
-  .project-card:first-child { border-top: 1px solid var(--border); }
-
-  .project-card:hover { background: var(--card-bg); margin: 0 -2rem; padding: 2rem; }
-
-  .project-index {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--border2);
-    padding-top: 4px;
-  }
-
-  .project-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.01em;
-  }
-
-  .project-desc {
-    font-size: 0.875rem;
-    color: var(--muted);
-    margin-bottom: 1rem;
-    line-height: 1.6;
-  }
-
-  .project-tags {
+  .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 12px;
+    margin-bottom: 28px;
   }
 
-  .tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    color: var(--accent2);
-    background: rgba(124,106,247,0.1);
-    border: 1px solid rgba(124,106,247,0.2);
-    padding: 3px 8px;
-    border-radius: 3px;
-    letter-spacing: 0.04em;
-  }
-
-  .tag.green {
-    color: var(--accent3);
-    background: rgba(52,211,153,0.08);
-    border-color: rgba(52,211,153,0.2);
-  }
-
-  .tag.amber {
-    color: var(--accent4);
-    background: rgba(245,158,11,0.08);
-    border-color: rgba(245,158,11,0.2);
-  }
-
-  .project-arrow {
-    font-size: 18px;
-    color: var(--border2);
-    padding-top: 4px;
-    transition: color 0.2s, transform 0.2s;
-  }
-
-  .project-card:hover .project-arrow {
-    color: var(--accent);
-    transform: translate(3px, -3px);
-  }
-
-  .project-highlight {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--accent3);
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .project-highlight::before {
-    content: '▲';
-    font-size: 8px;
-  }
-
-  /* ── SKILLS FULL ───────────────────────────────── */
-  .tech-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-
-  .tech-cell {
-    background: var(--bg);
-    padding: 1.5rem;
-    transition: background 0.15s;
-  }
-
-  .tech-cell:hover { background: var(--bg2); }
-
-  .tech-cell-title {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.75rem;
-  }
-
-  .tech-items {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .tech-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 13px;
-    color: var(--text);
-  }
-
-  .tech-level {
-    display: flex;
-    gap: 3px;
-  }
-
-  .dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--border2);
-  }
-
-  .dot.filled { background: var(--accent); }
-  .dot.filled.green { background: var(--accent3); }
-
-  /* ── CONTACT ───────────────────────────────────── */
-  .contact-section {
-    padding: 80px 0 120px;
-  }
-
-  .contact-headline {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    margin-bottom: 2rem;
-    max-width: 600px;
-  }
-
-  .contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 3rem;
-  }
-
-  .contact-link {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    text-decoration: none;
-    border: 1px solid var(--border);
-    padding: 10px 18px;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: color 0.2s, border-color 0.2s;
-    letter-spacing: 0.04em;
-  }
-
-  .contact-link:hover {
-    color: var(--text);
-    border-color: rgba(255,255,255,0.25);
-  }
-
-  .contact-link-icon {
-    font-size: 14px;
-  }
-
-  .footer-note {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--border2);
-    letter-spacing: 0.06em;
-  }
-
-  /* ── CURSOR LINE ───────────────────────────────── */
-  .blink {
-    display: inline-block;
-    width: 3px;
-    height: 1em;
-    background: var(--accent);
-    vertical-align: text-bottom;
-    animation: blink 1s step-end infinite;
-    margin-left: 4px;
-  }
-
-  @keyframes blink { 50% { opacity: 0; } }
-
-  /* ── ANIMATIONS ────────────────────────────────── */
-  .fade-in {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeIn 0.7s ease forwards;
-  }
-
-  @keyframes fadeIn {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .fade-in:nth-child(1) { animation-delay: 0.1s; }
-  .fade-in:nth-child(2) { animation-delay: 0.2s; }
-  .fade-in:nth-child(3) { animation-delay: 0.3s; }
-  .fade-in:nth-child(4) { animation-delay: 0.4s; }
-  .fade-in:nth-child(5) { animation-delay: 0.5s; }
-
-  /* ── MOBILE ────────────────────────────────────── */
-  @media (max-width: 640px) {
-    h1 { font-size: 2.4rem; }
-    .about-grid { grid-template-columns: 1fr; }
-    .project-card { grid-template-columns: 40px 1fr auto; gap: 1rem; }
-    .tech-grid { grid-template-columns: 1fr; }
-    .stats-strip { flex-wrap: wrap; }
-    .stat-item { flex: 1 1 45%; border-right: none; border-bottom: 1px solid var(--border); }
-    .nav-links { display: none; }
-  }
-
-  /* ── AVAILABILITY BADGE ────────────────────────── */
-  .badge-available {
+  .btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--accent3);
-    background: rgba(52,211,153,0.08);
-    border: 1px solid rgba(52,211,153,0.2);
-    padding: 5px 12px;
-    border-radius: 100px;
-    margin-bottom: 2rem;
-    letter-spacing: 0.04em;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 11px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    background: transparent;
+    transition: background 0.15s, border-color 0.15s;
   }
 
-  .badge-dot {
+  .btn:hover { background: var(--surface-2); border-color: var(--faint); }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0d1f1c;
+  }
+
+  .btn-primary:hover { background: #74d0c3; border-color: #74d0c3; }
+
+  .availability {
+    font-size: 14px;
+    color: var(--faint);
+  }
+
+  /* ── Sections ────────────────────────────────────── */
+  section { padding: 72px 0; border-top: 1px solid var(--border); }
+
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    margin-bottom: 40px;
+    max-width: 640px;
+  }
+
+  /* ── Featured projects ───────────────────────────── */
+  .featured { display: grid; gap: 24px; }
+
+  .project {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 40px;
+  }
+
+  .project-kicker {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .project h3 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .project-problem {
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .project ul {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .project li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .project li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.7em;
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--accent3);
-    animation: pulse 2s ease-in-out infinite;
+    background: var(--accent);
   }
 
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.8); }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .project-side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .metrics {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .metric {
+    background: var(--surface-2);
+    padding: 16px 20px;
+  }
+
+  .metric-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
+  .metric-label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .note {
+    font-size: 13px;
+    color: var(--muted);
+    border-left: 2px solid var(--accent);
+    padding-left: 12px;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  /* ── More projects ───────────────────────────────── */
+  .more-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 56px 0 16px;
+  }
+
+  .more { border-top: 1px solid var(--border); }
+
+  .more-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: start;
+    padding: 22px 4px;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .more-item:hover { background: var(--surface); }
+
+  .more-item h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .more-item p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .more-result {
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .more-result span {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--faint);
+  }
+
+  .arrow { color: var(--faint); transition: color 0.15s, transform 0.15s; display: inline-block; }
+  .more-item:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
+
+  /* ── About ───────────────────────────────────────── */
+  .about {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 56px;
+  }
+
+  .about p {
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .about p strong { color: var(--text); font-weight: 500; }
+
+  .skills { display: grid; gap: 20px; }
+
+  .skill-group h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  /* ── Contact ─────────────────────────────────────── */
+  .contact h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .contact p { color: var(--muted); margin-bottom: 28px; max-width: 560px; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 40px;
+    font-size: 13px;
+    color: var(--faint);
+  }
+
+  footer .container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ── Responsive ──────────────────────────────────── */
+  @media (max-width: 860px) {
+    .project { grid-template-columns: 1fr; gap: 28px; padding: 24px; }
+    .metrics { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 64px 0 56px; }
+    .nav-links { gap: 18px; }
+    .nav-name { font-size: 14px; }
+    .more-item { grid-template-columns: 1fr; gap: 6px; }
+    .more-result { text-align: left; }
+    .metrics { grid-template-columns: 1fr; }
+    .metric-value { white-space: nowrap; }
+    section { padding: 56px 0; }
+  }
+
+  @media (max-width: 420px) {
+    .nav-links li:nth-child(2) { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
   }
 </style>
 </head>
 <body>
 
-<div class="grid-bg"></div>
-<div class="glow-orb one"></div>
-<div class="glow-orb two"></div>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <a class="nav-logo" href="#">adof96</a>
+<nav class="nav" aria-label="Main">
+  <div class="container">
+    <a class="nav-name" href="#top">Angel David Ortiz Flores</a>
     <ul class="nav-links">
-      <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<main>
-  <!-- HERO -->
+<main id="top">
+
+  <!-- Hero -->
   <header class="hero">
-    <div class="badge-available fade-in">
-      <span class="badge-dot"></span>
-      Open to new opportunities
-    </div>
-    <p class="hero-label fade-in">Data Scientist · Machine Learning · Python</p>
-    <h1 class="fade-in">Angel David<br><em>Ortiz Flores</em><span class="blink"></span></h1>
-    <p class="hero-sub fade-in">Building predictive models and turning messy data into decisions that matter. Based in Puebla, México.</p>
-    <div class="hero-ctas fade-in">
-      <a href="#projects" class="btn-primary">View Projects →</a>
-      <a href="https://github.com/adof96" target="_blank" rel="noopener" class="btn-secondary">GitHub Profile</a>
-      <a href="https://www.linkedin.com/in/angel-david-ortiz-flores-796002283" target="_blank" rel="noopener" class="btn-secondary">LinkedIn</a>
+    <div class="container">
+      <p class="eyebrow">Data Scientist · Puebla, México</p>
+      <h1>I build machine learning models<br>that answer business questions.</h1>
+      <p class="hero-lead">
+        I work on <strong>classification</strong>, <strong>imbalanced data</strong> and
+        <strong>end-to-end ML pipelines</strong> in Python, from the first look at the data
+        to a tested, deployable model. I start from the business question and report
+        results honestly, including when a model doesn't work.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn" href="https://github.com/adof96" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/angel-david-ortiz-flores-796002283" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:adofsam2@gmail.com">Email</a>
+      </div>
+      <p class="availability">Open to remote or hybrid data science roles.</p>
     </div>
   </header>
 
-  <!-- STATS -->
-  <div class="stats-strip">
-    <div class="stat-item">
-      <span class="stat-number">6+</span>
-      <span class="stat-label">ML Projects</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-number">F1 0.60</span>
-      <span class="stat-label">Churn Model (target 0.59)</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-number">Python</span>
-      <span class="stat-label">Primary Stack</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-number">2024</span>
-      <span class="stat-label">Active Since</span>
-    </div>
-  </div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <h2>About</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I'm a <strong>Data Scientist</strong> with a focus on machine learning solutions and predictive modeling. I build algorithms that solve real business problems — from predicting customer churn to forecasting company bankruptcy.</p>
-        <p>I've worked with classification problems, imbalanced datasets, feature engineering, and model evaluation using Python's core data science stack. My approach is to understand the business question first, then choose the right technical tool.</p>
-        <p>Currently <strong>open to new opportunities</strong> — remote or hybrid, anywhere in México or internationally.</p>
-      </div>
-      <div class="skills-list">
-        <div class="skill-category">
-          <div class="skill-cat-title">Analysis</div>
-          <div class="skill-tags">Pandas · NumPy<br>Matplotlib · Seaborn</div>
-        </div>
-        <div class="skill-category">
-          <div class="skill-cat-title">ML</div>
-          <div class="skill-tags">Scikit-learn<br>RandomForest · XGBoost</div>
-        </div>
-        <div class="skill-category">
-          <div class="skill-cat-title">Data</div>
-          <div class="skill-tags">SQL · MySQL<br>Data Cleaning · EDA</div>
-        </div>
-        <div class="skill-category">
-          <div class="skill-cat-title">Tools</div>
-          <div class="skill-tags">Git · GitHub<br>Jupyter · VS Code</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
+  <!-- Projects -->
   <section id="projects">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <h2>Projects</h2>
-    </div>
-    <div class="projects-list">
+    <div class="container">
+      <h2 class="section-title">Featured projects</h2>
+      <p class="section-sub">Three projects that show how I work: from the business question to a tested, honestly reported result.</p>
 
-      <!-- Project 1 -->
-      <a class="project-card" href="https://github.com/adof96/bank-churn-prediction" target="_blank" rel="noopener">
-        <div class="project-index">01</div>
-        <div>
-          <div class="project-highlight">F1 Score &gt; 0.59 achieved</div>
-          <div class="project-title">Beta Bank — Customer Churn Prediction</div>
-          <p class="project-desc">Built a classification model to predict which bank customers are likely to leave. Tackled severe class imbalance using oversampling and undersampling strategies, evaluated with ROC-AUC curves, and compared Logistic Regression vs Random Forest performance.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Scikit-learn</span>
-            <span class="tag">Pandas</span>
-            <span class="tag green">Classification</span>
-            <span class="tag amber">Imbalanced Data</span>
+      <div class="featured">
+
+        <!-- Bank churn -->
+        <article class="project">
+          <div>
+            <p class="project-kicker">Classification · Imbalanced data</p>
+            <h3>Bank Customer Churn Prediction</h3>
+            <p class="project-problem">Beta Bank is losing customers every month. The goal: predict which of its 10,000 customers are about to leave, so retention efforts go where they matter.</p>
+            <ul>
+              <li>Preprocessing inside a scikit-learn <code>Pipeline</code> (imputation, scaling, one-hot encoding), fitted on training data only.</li>
+              <li>Compared 3 models × 4 class-imbalance strategies, then tuned a Random Forest with <code>GridSearchCV</code> on F1.</li>
+              <li>Tuned the decision threshold on validation and translated the confusion matrix into customers caught vs. false alarms.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">Random Forest</span><span class="tag">GridSearchCV</span><span class="tag">pytest</span>
+            </div>
           </div>
-        </div>
-        <div class="project-arrow">↗</div>
-      </a>
-
-      <!-- Project 2 -->
-      <a class="project-card" href="https://github.com/adof96/bankruptcy-prediction" target="_blank" rel="noopener">
-        <div class="project-index">02</div>
-        <div>
-          <div class="project-highlight">SMOTE · Full EDA pipeline</div>
-          <div class="project-title">Company Bankruptcy Prediction</div>
-          <p class="project-desc">Predicted bankruptcy status from financial indicators. Performed thorough EDA with correlation heatmaps, then compared four modeling approaches — baseline, undersampling, oversampling, and SMOTE — to find the best balance between precision and recall.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Imbalanced-learn</span>
-            <span class="tag">Seaborn</span>
-            <span class="tag green">Binary Classification</span>
-            <span class="tag amber">SMOTE</span>
+          <div class="project-side">
+            <div class="metrics">
+              <div class="metric"><div class="metric-value">0.62</div><div class="metric-label">F1 on test set (goal ≥ 0.59)</div></div>
+              <div class="metric"><div class="metric-value">0.87</div><div class="metric-label">AUC-ROC on test set</div></div>
+              <div class="metric"><div class="metric-value">236 / 407</div><div class="metric-label">churning customers flagged in advance</div></div>
+            </div>
+            <div class="project-links">
+              <a class="btn" href="https://github.com/adof96/bank-churn-prediction" target="_blank" rel="noopener">View code <span class="arrow">↗</span></a>
+            </div>
           </div>
-        </div>
-        <div class="project-arrow">↗</div>
-      </a>
+        </article>
 
-      <!-- Project 3 -->
-      <a class="project-card" href="https://github.com/adof96/telecom-plan-recommender" target="_blank" rel="noopener">
-        <div class="project-index">03</div>
-        <div>
-          <div class="project-highlight">3 models compared · Accuracy optimized</div>
-          <div class="project-title">Megaline — Plan Recommendation Engine</div>
-          <p class="project-desc">Designed a recommendation system for a telecom company to migrate customers from legacy to modern plans (Smart vs Ultra). Compared Decision Tree, Random Forest, and Logistic Regression — selecting the best model by accuracy on held-out data.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Scikit-learn</span>
-            <span class="tag green">Recommendation</span>
-            <span class="tag">Decision Tree</span>
+        <!-- Titanic -->
+        <article class="project">
+          <div>
+            <p class="project-kicker">ML engineering · End-to-end pipeline</p>
+            <h3>Titanic Survival: From Notebook to App</h3>
+            <p class="project-problem">Predict passenger survival, structured like a production project: feature engineering, a tuned model, tests and a Streamlit app that serves predictions.</p>
+            <ul>
+              <li>Feature engineering (family size, travelling alone, passenger title) shared by training and inference, so both see the same inputs.</li>
+              <li>Preprocessing + Random Forest in one <code>Pipeline</code> tuned with <code>GridSearchCV</code>; models saved with joblib and promoted to production.</li>
+              <li>Streamlit app with input validation that loads the production model and returns the survival probability.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">scikit-learn</span><span class="tag">Streamlit</span><span class="tag">joblib</span><span class="tag">pytest</span><span class="tag">Feature engineering</span>
+            </div>
           </div>
-        </div>
-        <div class="project-arrow">↗</div>
-      </a>
-
-      <!-- Project 4 -->
-      <a class="project-card" href="https://github.com/adof96/telecom-revenue-analysis" target="_blank" rel="noopener">
-        <div class="project-index">04</div>
-        <div>
-          <div class="project-highlight">Statistical hypothesis testing</div>
-          <div class="project-title">Megaline — Revenue Analysis &amp; Hypothesis Testing</div>
-          <p class="project-desc">Analyzed which of two prepaid tariffs (Surf vs Ultimate) generated the most revenue for the business. Cleaned multi-table data, performed exploratory analysis, built visualizations, and applied statistical tests to validate business hypotheses.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">SciPy</span>
-            <span class="tag">Matplotlib</span>
-            <span class="tag green">Hypothesis Testing</span>
-            <span class="tag amber">EDA</span>
+          <div class="project-side">
+            <div class="metrics">
+              <div class="metric"><div class="metric-value">82.1%</div><div class="metric-label">accuracy on test set</div></div>
+              <div class="metric"><div class="metric-value">6</div><div class="metric-label">modules covered by pytest</div></div>
+            </div>
+            <div class="project-links">
+              <a class="btn" href="https://github.com/adof96/titanic-ml-project" target="_blank" rel="noopener">View code <span class="arrow">↗</span></a>
+            </div>
           </div>
-        </div>
-        <div class="project-arrow">↗</div>
-      </a>
+        </article>
 
+        <!-- CMS fraud -->
+        <article class="project">
+          <div>
+            <p class="project-kicker">Fraud detection · Supervised vs. unsupervised</p>
+            <h3>Healthcare Payments Fraud Detection</h3>
+            <p class="project-problem">Can payments from drug and device makers to US healthcare providers reveal fraud? Labels are built by cross-referencing CMS Open Payments with the federal list of providers excluded for fraud.</p>
+            <ul>
+              <li>Found two data leaks (target encoding and provider overlap) behind an early PR-AUC of 0.70; retrained so test providers were never seen in training, the same approach was close to random.</li>
+              <li>Reframed the problem at the provider level (984K providers); a constrained XGBoost beat a specialty-only baseline on all 5 splits.</li>
+              <li>Compared with unsupervised anomaly detection (Isolation Forest) and built a Streamlit dashboard.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">XGBoost</span><span class="tag">Isolation Forest</span><span class="tag">pandas</span><span class="tag">Streamlit</span><span class="tag">Data leakage</span>
+            </div>
+          </div>
+          <div class="project-side">
+            <div class="metrics">
+              <div class="metric"><div class="metric-value">0.755</div><div class="metric-label">ROC-AUC on unseen providers (mean of 5 splits)</div></div>
+              <div class="metric"><div class="metric-value">0.686</div><div class="metric-label">specialty-only baseline</div></div>
+            </div>
+            <p class="note">A learning project, documented as such: the README explains why it is not a validated fraud detector.</p>
+            <div class="project-links">
+              <a class="btn" href="https://github.com/adof96/cms-open-payments-fraud" target="_blank" rel="noopener">View code <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <h3 class="more-title">More projects</h3>
+      <div class="more">
+        <a class="more-item" href="https://github.com/adof96/bankruptcy-prediction" target="_blank" rel="noopener">
+          <div>
+            <h4>Company Bankruptcy Prediction <span class="arrow">↗</span></h4>
+            <p>6,819 companies, 95 financial ratios. Compared a baseline with undersampling, oversampling and SMOTE, prioritizing recall because missing a bankruptcy costs more than a false alarm.</p>
+            <div class="tags"><span class="tag">imbalanced-learn</span><span class="tag">SMOTE</span><span class="tag">Random Forest</span></div>
+          </div>
+          <div class="more-result">Recall 55%<span>F1 0.47 with SMOTE</span></div>
+        </a>
+        <a class="more-item" href="https://github.com/adof96/telecom-plan-recommender" target="_blank" rel="noopener">
+          <div>
+            <h4>Mobile Plan Recommender <span class="arrow">↗</span></h4>
+            <p>Recommends the Smart or Ultra plan to Megaline subscribers from their monthly calls, messages and data usage. Compared a decision tree, a Random Forest and logistic regression.</p>
+            <div class="tags"><span class="tag">scikit-learn</span><span class="tag">Classification</span></div>
+          </div>
+          <div class="more-result">79.5%<span>validation accuracy</span></div>
+        </a>
+        <a class="more-item" href="https://github.com/adof96/telecom-revenue-analysis" target="_blank" rel="noopener">
+          <div>
+            <h4>Telecom Revenue Analysis <span class="arrow">↗</span></h4>
+            <p>Which prepaid plan earns more? Cleaned five usage tables for 500 users and tested two hypotheses: despite its lower price, the Surf plan brought in more revenue on average than Ultimate.</p>
+            <div class="tags"><span class="tag">SciPy</span><span class="tag">Hypothesis testing</span><span class="tag">EDA</span></div>
+          </div>
+          <div class="more-result">2 hypotheses<span>both rejected</span></div>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <h2>Technical Stack</h2>
-    </div>
-    <div class="tech-grid">
-      <div class="tech-cell">
-        <div class="tech-cell-title">Languages</div>
-        <div class="tech-items">
-          <div class="tech-item">
-            Python
-            <div class="tech-level">
-              <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
-            </div>
-          </div>
-          <div class="tech-item">
-            SQL
-            <div class="tech-level">
-              <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
-            </div>
-          </div>
-        </div>
+  <!-- About -->
+  <section id="about">
+    <div class="container about">
+      <div>
+        <h2 class="section-title">About</h2>
+        <p style="margin-top: 16px;">I'm a <strong>data scientist</strong> focused on predictive modeling. My projects range from customer churn and company bankruptcy to fraud in healthcare payments: mostly classification problems where the interesting class is rare.</p>
+        <p>Beyond the model itself, I care about the work around it: preprocessing that doesn't leak information, evaluation with the right metric, code split into modules with tests, and results explained in business terms.</p>
+        <p>Currently <strong>open to new opportunities</strong>, remote or hybrid, in México or internationally.</p>
       </div>
-      <div class="tech-cell">
-        <div class="tech-cell-title">Data Analysis</div>
-        <div class="tech-items">
-          <div class="tech-item">
-            Pandas
-            <div class="tech-level">
-              <div class="dot filled green"></div><div class="dot filled green"></div><div class="dot filled green"></div><div class="dot filled green"></div><div class="dot"></div>
-            </div>
-          </div>
-          <div class="tech-item">
-            NumPy
-            <div class="tech-level">
-              <div class="dot filled green"></div><div class="dot filled green"></div><div class="dot filled green"></div><div class="dot"></div><div class="dot"></div>
-            </div>
-          </div>
+      <div class="skills">
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span></div>
         </div>
-      </div>
-      <div class="tech-cell">
-        <div class="tech-cell-title">Machine Learning</div>
-        <div class="tech-items">
-          <div class="tech-item">
-            Scikit-learn
-            <div class="tech-level">
-              <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
-            </div>
-          </div>
-          <div class="tech-item">
-            Imbalanced-learn
-            <div class="tech-level">
-              <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
-            </div>
-          </div>
+        <div class="skill-group">
+          <h4>Machine learning</h4>
+          <div class="tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">imbalanced-learn</span><span class="tag">Isolation Forest</span></div>
         </div>
-      </div>
-      <div class="tech-cell">
-        <div class="tech-cell-title">Visualization</div>
-        <div class="tech-items">
-          <div class="tech-item">
-            Matplotlib
-            <div class="tech-level">
-              <div class="dot filled green"></div><div class="dot filled green"></div><div class="dot filled green"></div><div class="dot filled green"></div><div class="dot"></div>
-            </div>
-          </div>
-          <div class="tech-item">
-            Seaborn
-            <div class="tech-level">
-              <div class="dot filled green"></div><div class="dot filled green"></div><div class="dot filled green"></div><div class="dot"></div><div class="dot"></div>
-            </div>
-          </div>
+        <div class="skill-group">
+          <h4>Data</h4>
+          <div class="tags"><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">MySQL</span><span class="tag">SQLite</span></div>
         </div>
-      </div>
-      <div class="tech-cell">
-        <div class="tech-cell-title">Databases</div>
-        <div class="tech-items">
-          <div class="tech-item">
-            MySQL
-            <div class="tech-level">
-              <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
-            </div>
-          </div>
-          <div class="tech-item">
-            SQLite
-            <div class="tech-level">
-              <div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
-            </div>
-          </div>
+        <div class="skill-group">
+          <h4>Visualization &amp; apps</h4>
+          <div class="tags"><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Streamlit</span></div>
         </div>
-      </div>
-      <div class="tech-cell">
-        <div class="tech-cell-title">Dev Tools</div>
-        <div class="tech-items">
-          <div class="tech-item">
-            Git / GitHub
-            <div class="tech-level">
-              <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
-            </div>
-          </div>
-          <div class="tech-item">
-            Jupyter / VS Code
-            <div class="tech-level">
-              <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
-            </div>
-          </div>
+        <div class="skill-group">
+          <h4>Engineering</h4>
+          <div class="tags"><span class="tag">Git &amp; GitHub</span><span class="tag">pytest</span><span class="tag">Jupyter</span><span class="tag">VS Code</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="contact-section" style="border-bottom: none;">
-    <div class="section-header">
-      <span class="section-num">04</span>
-      <h2>Contact</h2>
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Let's talk.</h2>
+      <p>If you're hiring for a data science role or want to discuss one of these projects, I'd be glad to hear from you.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:adofsam2@gmail.com">adofsam2@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/angel-david-ortiz-flores-796002283" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/adof96" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
-    <h3 class="contact-headline">Let's build something <em style="font-style: italic; color: var(--accent2);">data-driven</em> together.</h3>
-    <div class="contact-links">
-      <a class="contact-link" href="mailto:adofsam2@gmail.com">
-        <span class="contact-link-icon">✉</span>
-        adofsam2@gmail.com
-      </a>
-      <a class="contact-link" href="https://www.linkedin.com/in/angel-david-ortiz-flores-796002283" target="_blank" rel="noopener">
-        <span class="contact-link-icon">in</span>
-        LinkedIn
-      </a>
-      <a class="contact-link" href="https://github.com/adof96" target="_blank" rel="noopener">
-        <span class="contact-link-icon">⌥</span>
-        github.com/adof96
-      </a>
-    </div>
-    <p class="footer-note">Puebla, México · UTC-6 · Available for remote work</p>
   </section>
 
 </main>
+
+<footer>
+  <div class="container">
+    <span>© 2026 Angel David Ortiz Flores</span>
+    <span>Puebla, México · UTC-6</span>
+  </div>
+</footer>
 
 </body>
 </html>
